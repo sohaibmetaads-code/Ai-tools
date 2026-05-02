@@ -163,27 +163,30 @@
 
 <script>
 function rewrite() {
-  let text = document.getElementById("input").value;
+  let text = document.getElementById("input").value.trim();
+
   if (!text) return alert("Enter text");
 
-  let result = text.charAt(0).toUpperCase() + text.slice(1) + ".";
+  let result = text.toLowerCase();
+
+  // Improve casual text
+  result = result.replace(/\bhy\b/g, "hi");
+  result = result.replace(/\bu\b/g, "you");
+  result = result.replace(/\br\b/g, "are");
+  result = result.replace(/\bplz\b/g, "please");
+
+  // Capitalize first letter
+  result = result.charAt(0).toUpperCase() + result.slice(1);
+
+  // Add friendly tone
+  if (!result.endsWith(".")) {
+    result += ".";
+  }
+
+  // Add natural sentence ending
+  result += " 😊";
+
   document.getElementById("output").innerText = result;
-}
-
-function bio() {
-  let text = document.getElementById("bioInput").value;
-  if (!text) return alert("Enter text");
-
-  let result = "Passionate about " + text + ". Sharing ideas and growing every day.";
-  document.getElementById("bioOutput").innerText = result;
-}
-
-function tags() {
-  let text = document.getElementById("tagInput").value;
-  if (!text) return alert("Enter text");
-
-  let result = "#" + text.replace(/\s/g, " #");
-  document.getElementById("tagOutput").innerText = result;
 }
 </script>
 
