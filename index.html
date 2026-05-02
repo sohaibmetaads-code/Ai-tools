@@ -1,69 +1,136 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>AI Caption Rewriter</title>
+  <title>AI Tools Hub</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body {
+      margin: 0;
       font-family: Arial;
       background: #0f172a;
       color: white;
-      text-align: center;
-      padding: 20px;
     }
+
+    header {
+      padding: 15px;
+      text-align: center;
+      background: #020617;
+      font-size: 20px;
+    }
+
+    nav a {
+      margin: 0 10px;
+      color: #22c55e;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
     textarea {
-      width: 90%;
+      width: 100%;
       height: 120px;
-      margin: 10px 0;
       padding: 10px;
       border-radius: 10px;
       border: none;
     }
+
     button {
+      margin-top: 15px;
       padding: 12px 20px;
       background: #22c55e;
       border: none;
       border-radius: 8px;
       color: white;
-      font-size: 16px;
       cursor: pointer;
     }
+
     .output {
       margin-top: 20px;
       background: #1e293b;
       padding: 15px;
       border-radius: 10px;
     }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #020617;
+      margin-top: 40px;
+      font-size: 14px;
+    }
   </style>
 </head>
 
 <body>
 
-<h1>AI Caption Rewriter</h1>
-<p>Make your text sound more human & natural</p>
+<header>
+  AI Tools Hub  
+  <br>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#bio">Bio Generator</a>
+    <a href="#tags">Hashtags</a>
+  </nav>
+</header>
 
-<textarea id="input" placeholder="Paste your caption here..."></textarea>
+<div class="container">
+
+<h2>AI Caption Rewriter</h2>
+<textarea id="input" placeholder="Enter text..."></textarea>
 <br>
 <button onclick="rewrite()">Rewrite</button>
-
 <div class="output" id="output"></div>
+
+<hr>
+
+<h2 id="bio">Bio Generator</h2>
+<textarea id="bioInput" placeholder="Describe yourself..."></textarea>
+<br>
+<button onclick="bio()">Generate Bio</button>
+<div class="output" id="bioOutput"></div>
+
+<hr>
+
+<h2 id="tags">Hashtag Generator</h2>
+<textarea id="tagInput" placeholder="Enter topic..."></textarea>
+<br>
+<button onclick="tags()">Generate Hashtags</button>
+<div class="output" id="tagOutput"></div>
+
+</div>
+
+<footer>
+  © 2026 AI Tools Hub | Free tools for creators
+</footer>
 
 <script>
 function rewrite() {
   let text = document.getElementById("input").value;
+  if (!text) return alert("Enter text");
 
-  if (!text) {
-    alert("Enter text first");
-    return;
-  }
-
-  let result = text
-    .replace(/very/g, "really")
-    .replace(/good/g, "great")
-    .replace(/important/g, "key")
-    .replace(/I am/g, "I'm");
-
+  let result = text.charAt(0).toUpperCase() + text.slice(1) + ".";
   document.getElementById("output").innerText = result;
+}
+
+function bio() {
+  let text = document.getElementById("bioInput").value;
+  if (!text) return alert("Enter text");
+
+  let result = "Passionate about " + text + ". Always learning and growing.";
+  document.getElementById("bioOutput").innerText = result;
+}
+
+function tags() {
+  let text = document.getElementById("tagInput").value;
+  if (!text) return alert("Enter text");
+
+  let result = "#" + text.replace(/\s/g, " #");
+  document.getElementById("tagOutput").innerText = result;
 }
 </script>
 
