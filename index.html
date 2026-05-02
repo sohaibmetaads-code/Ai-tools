@@ -3,54 +3,86 @@
 <head>
   <title>AI Tools Hub</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <style>
     body {
       margin: 0;
-      font-family: Arial;
-      background: #0f172a;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
       color: white;
     }
 
     header {
-      padding: 15px;
+      padding: 20px;
       text-align: center;
-      background: #020617;
-      font-size: 20px;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      font-size: 22px;
+      font-weight: bold;
     }
 
     nav a {
       margin: 0 10px;
       color: #22c55e;
       text-decoration: none;
+      font-size: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #cbd5f5;
     }
 
     .container {
-      max-width: 800px;
-      margin: 40px auto;
+      max-width: 900px;
+      margin: auto;
       padding: 20px;
-      text-align: center;
+    }
+
+    .card {
+      background: #0f172a;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
 
     textarea {
       width: 100%;
       height: 120px;
-      padding: 10px;
+      padding: 12px;
       border-radius: 10px;
       border: none;
+      margin-top: 10px;
+      font-size: 15px;
     }
 
     button {
       margin-top: 15px;
       padding: 12px 20px;
-      background: #22c55e;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
       border: none;
       border-radius: 8px;
       color: white;
+      font-size: 15px;
       cursor: pointer;
     }
 
+    button:hover {
+      transform: scale(1.05);
+    }
+
     .output {
-      margin-top: 20px;
+      margin-top: 15px;
       background: #1e293b;
       padding: 15px;
       border-radius: 10px;
@@ -58,10 +90,9 @@
 
     footer {
       text-align: center;
-      padding: 20px;
-      background: #020617;
-      margin-top: 40px;
+      padding: 25px;
       font-size: 14px;
+      color: #94a3b8;
     }
   </style>
 </head>
@@ -69,43 +100,47 @@
 <body>
 
 <header>
-  AI Tools Hub  
+  AI Tools Hub
   <br>
   <nav>
-    <a href="#">Home</a>
-    <a href="#bio">Bio Generator</a>
+    <a href="#rewrite">Rewrite</a>
+    <a href="#bio">Bio</a>
     <a href="#tags">Hashtags</a>
   </nav>
 </header>
 
+<div class="hero">
+  <h1>Free AI Tools for Creators</h1>
+  <p>Rewrite captions, generate bios, and create hashtags instantly.</p>
+</div>
+
 <div class="container">
 
-<h2>AI Caption Rewriter</h2>
-<textarea id="input" placeholder="Enter text..."></textarea>
-<br>
-<button onclick="rewrite()">Rewrite</button>
-<div class="output" id="output"></div>
+  <div class="card" id="rewrite">
+    <h2>Caption Rewriter</h2>
+    <textarea id="input" placeholder="Enter your text..."></textarea>
+    <button onclick="rewrite()">Rewrite</button>
+    <div class="output" id="output"></div>
+  </div>
 
-<hr>
+  <div class="card" id="bio">
+    <h2>Bio Generator</h2>
+    <textarea id="bioInput" placeholder="Describe yourself..."></textarea>
+    <button onclick="bio()">Generate</button>
+    <div class="output" id="bioOutput"></div>
+  </div>
 
-<h2 id="bio">Bio Generator</h2>
-<textarea id="bioInput" placeholder="Describe yourself..."></textarea>
-<br>
-<button onclick="bio()">Generate Bio</button>
-<div class="output" id="bioOutput"></div>
-
-<hr>
-
-<h2 id="tags">Hashtag Generator</h2>
-<textarea id="tagInput" placeholder="Enter topic..."></textarea>
-<br>
-<button onclick="tags()">Generate Hashtags</button>
-<div class="output" id="tagOutput"></div>
+  <div class="card" id="tags">
+    <h2>Hashtag Generator</h2>
+    <textarea id="tagInput" placeholder="Enter topic..."></textarea>
+    <button onclick="tags()">Generate</button>
+    <div class="output" id="tagOutput"></div>
+  </div>
 
 </div>
 
 <footer>
-  © 2026 AI Tools Hub | Free tools for creators
+  © 2026 AI Tools Hub — Built for creators worldwide
 </footer>
 
 <script>
@@ -121,7 +156,7 @@ function bio() {
   let text = document.getElementById("bioInput").value;
   if (!text) return alert("Enter text");
 
-  let result = "Passionate about " + text + ". Always learning and growing.";
+  let result = "Passionate about " + text + ". Sharing ideas and growing every day.";
   document.getElementById("bioOutput").innerText = result;
 }
 
